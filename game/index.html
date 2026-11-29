@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Physics Sandbox</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #2b3a4a;
+    color: #f0f4f8;
+    font-family: "Segoe UI", Verdana, sans-serif;
+  }
+  #wrap { max-width: 1280px; margin: 0 auto; padding: 10px 12px 16px; }
+  header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  h1 { margin: 2px 0; font-size: 28px; letter-spacing: 1px; }
+  h1 span { color: #f1c40f; }
+  .tagline { color: #b8c9d9; font-size: 14px; }
+  #toolbar {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    margin: 10px 0; padding: 8px;
+    background: #22303e; border-radius: 8px;
+  }
+  #toolbar button {
+    border: 1px solid #4a6076; background: #31465a; color: #f0f4f8;
+    font-size: 14px; padding: 7px 12px; border-radius: 6px; cursor: pointer;
+  }
+  #toolbar button:hover { background: #3d5a75; }
+  #toolbar button.active { background: #f1c40f; color: #22303e; border-color: #f1c40f; font-weight: bold; }
+  #toolbar button.action { background: #1d6a4a; border-color: #2b8a62; }
+  #toolbar button.action:hover { background: #25855e; }
+  #toolbar .sep { width: 1px; height: 24px; background: #4a6076; margin: 0 4px; }
+  canvas {
+    display: block; width: 100%; max-width: 1280px; height: auto;
+    background: #7ec8f7; border-radius: 8px;
+  }
+  #statusbar {
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-top: 8px; font-size: 14px; color: #cfe0ee;
+  }
+  #toolhint { color: #f1c40f; }
+  .howto { font-size: 13px; color: #9fb2c3; margin-top: 10px; line-height: 1.5; }
+  .howto b { color: #e8eef4; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <h1>TUMBLE<span>WORKS</span></h1>
+    <div class="tagline">A 2D physics sandbox — build, drop, knock down, bridge the gap.</div>
+  </header>
+  <div id="toolbar" role="toolbar" aria-label="Sandbox tools"></div>
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="statusbar">
+    <span id="status">Loading…</span>
+    <span id="toolhint">Click to drop a bouncy ball.</span>
+  </div>
+  <div class="howto">
+    <b>Goal:</b> build a bridge across the gap so a ball can roll to the red flag.
+    <b>Tools:</b> Ball, Crate, Plank (drag for length + angle), Wheel, Spring (click two bodies),
+    Rope, Pin (freeze a part, or click empty space for an anchor), Grab, Eraser.
+    <b>Keys:</b> 1–9 tools · Space pause · G gravity (Earth / Moon / Jupiter / Zero-G) · R reset · C clear.
+    Everything runs on a custom verlet physics engine written for this game — no libraries, no network.
+  </div>
+</div>
+<script src="src/physics.js"></script>
+<script src="src/world.js"></script>
+<script src="src/render.js"></script>
+<script src="src/input.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
